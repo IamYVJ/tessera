@@ -91,10 +91,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* footer ------------------------------------------------------------------ */
 .site-foot { max-width: var(--maxw); margin: 0 auto; padding: 0 20px 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
 body:has(.game) .site-foot { display: none; }
+/* Read as the next line after the page: undo .shell's 48px bottom padding down to its own 22px gap. Scoped to .shell pages only. */
+body:has(.app-root > .shell) .site-foot { margin-top: calc(22px - 48px); }
 .visitor-counter { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--muted); }
 .cache-reset { background: none; border: 0; padding: 8px; color: var(--muted); font-family: var(--mono); font-size: 11px; text-decoration: underline; text-underline-offset: 3px; opacity: .7; }
-.cache-reset:hover { color: var(--accent); opacity: 1; }
-.cache-reset[disabled] { opacity: .4; cursor: progress; text-decoration: none; }
+.cache-reset:not([disabled]):hover { color: var(--accent); opacity: 1; }
+.cache-reset[disabled] { cursor: progress; text-decoration: none; }  /* keeps the resting .7 opacity so "Clearing…" stays legible; no underline reads as inert */
 
 /* tiles ------------------------------------------------------------------- */
 .tile { --s: var(--ktile); width: var(--s); height: var(--s); border-radius: 22%; display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative;

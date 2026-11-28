@@ -1746,7 +1746,7 @@ section('packaging: the service worker precaches the whole import graph');
   const shellBlock = sw.slice(sw.indexOf('const SHELL'), sw.indexOf('];', sw.indexOf('const SHELL')));
   const shell = new Set([...shellBlock.matchAll(/'([^']+)'/g)].map((m) => m[1]));
   ok(shell.size > 10, 'the SHELL list parsed');
-  eq(sw.includes("const CACHE = 'tessera-v1'"), true, 'the cache is named for this app');
+  eq(/const CACHE = 'tessera-v\d+'/.test(sw), true, 'the cache is named for this app');
 
   // Walk the real import graph from the entry point, the way the browser does.
   const seen = new Set();

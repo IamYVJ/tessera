@@ -31,7 +31,7 @@
 // made so far is still v1.)
 //
 // Policy: bump CACHE for any release that changes shell files.
-const CACHE = 'tessera-v1';
+const CACHE = 'tessera-v2';
 
 // Core app shell (same-origin). Relative to the SW's scope.
 //
