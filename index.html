@@ -71,6 +71,22 @@
        counts are per-path, so this project separates itself via its own
        pathname. Not precached and not routed by sw.js, because a beacon
        answered from cache would record nothing. -->
+  <!-- Invite links (?room=CODE) must not file each room as its own page.
+       count.js is async and may read the URL before main.js strips ?room=,
+       so drop that one parameter from whatever path it would record. Must
+       be a classic inline script placed before the beacon, so it exists
+       before count.js runs. Other query parameters are recorded as before. -->
+  <script>
+    window.goatcounter = {
+      path: function (p) {
+        try {
+          var u = new URL(p, location.origin);
+          u.searchParams.delete('room');
+          return u.pathname + u.search;
+        } catch (_) { return p; }
+      }
+    };
+  </script>
   <script data-goatcounter="https://yvj.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
