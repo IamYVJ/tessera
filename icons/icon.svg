@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Tessera">
+  <!-- CHANGE ONE, CHANGE BOTH: scripts/gen-icons.js draws the PNG icons from
+       the same numbers (positions, colours, glyphs). If you edit this mark,
+       edit that script and run `npm run icons`.
+
+       Full-bleed page colour with a soft glow from the top, the same backdrop
+       the app sits on. The mark is a 2x2 grid of rounded tiles, inset so it
+       survives a maskable crop. -->
+  <rect width="512" height="512" fill="#0F1013"/>
+  <radialGradient id="glow" cx="50%" cy="0%" r="110%">
+    <stop offset="0" stop-color="#1B1B22"/>
+    <stop offset="0.65" stop-color="#0F1013"/>
+  </radialGradient>
+  <rect width="512" height="512" fill="url(#glow)"/>
+
+  <!-- Four tiles, 124 units square, centres on 186 / 326. Clay and Saffron on
+       top, Jade and Bone below: the lightness steps keep them apart even
+       without their colours, and each carries its glyph. -->
+  <g>
+    <rect x="124" y="124" width="124" height="124" rx="28" fill="#D9654A"/>
+    <rect x="264" y="124" width="124" height="124" rx="28" fill="#E8B43C"/>
+    <rect x="124" y="264" width="124" height="124" rx="28" fill="#1F7A5E"/>
+    <rect x="264" y="264" width="124" height="124" rx="28" fill="#ECE5D6"/>
+  </g>
+
+  <!-- Glyphs, drawn in the 20x20 glyph space the app uses (js/tiles.js),
+       scaled 6.2x onto each tile. -->
+  <g transform="translate(124 124) scale(6.2)" fill="#FFF3EC"><path d="M10 4 L16 15 H4 Z"/></g>
+  <g transform="translate(264 124) scale(6.2)" fill="#2A1D02"><circle cx="10" cy="10" r="4.5"/></g>
+  <g transform="translate(124 264) scale(6.2)" fill="#EFFFF8"><path d="M10 3.5 L16.5 10 L10 16.5 L3.5 10 Z"/></g>
+  <g transform="translate(264 264) scale(6.2)" fill="none" stroke="#2B2620" stroke-width="2.2"><rect x="5.5" y="5.5" width="9" height="9"/></g>
+
+  <!-- Lamp-accent hairline under the grid. -->
+  <rect x="196" y="414" width="120" height="6" rx="3" fill="#B9A4F5"/>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "name": "tessera",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static browser implementation of Tessera, a tile-drafting and mosaic-scoring game for two to four players: one screen, against bots, or peer-to-peer.",
+  "scripts": {
+    "test": "node scripts/test-engine.mjs",
+    "test:full": "node scripts/test-engine.mjs --full",
+    "icons": "node scripts/gen-icons.js",
+    "serve": "python -m http.server 8000"
+  },
+  "license": "MIT"
+}
